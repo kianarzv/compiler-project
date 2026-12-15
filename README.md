@@ -54,6 +54,21 @@ Diagnostics remain on stderr, including when a recovered preview is available.
 It preserves source formatting, escapes HTML text and also supports recovered
 previews. The PowerShell script saves a ready-to-open file with `-Html`.
 
+## Quick start on Linux
+
+With GCC and its C++ standard library installed, build the command-line front end
+from the repository root and parse a sample declaration file.
+
+```sh
+mkdir -p build
+g++ -std=c++11 -Wall -Wextra -Wpedantic -I include src/*.cpp -o build/bminor
+./build/bminor --ast examples/declarations.bminor
+```
+
+The program prints the declaration tree, including source locations for each
+node. Run `./build/bminor --html examples/classification.bminor > build/preview.html`
+to generate a standalone syntax preview.
+
 ## Build and run on Windows
 
 Requirements: a C++11 compiler, CMake 3.15 or newer, and Ninja on `PATH`.
